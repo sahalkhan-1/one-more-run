@@ -1,0 +1,31 @@
+
+export const GAME_CONSTANTS = {
+  GRAVITY: 0.5,
+  JUMP_FORCE: -13,
+  HOLD_BONUS: -0.3,
+  INITIAL_SPEED: 4.5,
+  SPEED_INCREMENT: 0,
+  MAX_SPEED: 25,
+  PLAYER_X: 100,
+  SPAWN_INTERVAL: 2000,
+  MIN_GAP: 280,
+  PLATFORM_HEIGHT: 25,
+  SPIKE_SIZE: 25,
+  SAW_SIZE: 40,
+  COLORS: {
+    BACKGROUND: '#050010', 
+    GRID: '#2a0052',
+    SUN_TOP: '#ff00ff',
+    SUN_BOTTOM: '#ff8000',
+    CITY_SILHOUETTE: '#12002b',
+    PLAYER: '#00f2ff',    
+    PLAYER_GLOW: 'rgba(0, 242, 255, 0.8)',
+    PLATFORM: '#d400ff',  
+    MOVING_PLATFORM: '#7b00ff', 
+    SPIKE: '#ff0055',     
+    SAW: '#ff8000',      
+    TEXT: '#ffffff',
+    STREAK_PINK: '#ff00ff',
+    STREAK_BLUE: '#00ccff',
+  }
+};
