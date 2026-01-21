@@ -7,14 +7,16 @@ import { audioService } from '../services/audioService';
 interface GameCanvasProps {
   onGameOver: (score: number) => void;
   onScoreUpdate: (score: number) => void;
+  onGameStarted: () => void;
   bestScore: number;
 }
 
 export interface GameCanvasHandle {
   reset: () => void;
+  start: () => void;
 }
 
-const GameCanvas = forwardRef<GameCanvasHandle, GameCanvasProps>(({ onGameOver, onScoreUpdate, bestScore }, ref) => {
+const GameCanvas = forwardRef<GameCanvasHandle, GameCanvasProps>(({ onGameOver, onScoreUpdate, onGameStarted, bestScore }, ref) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [gameState, setGameState] = useState<'IDLE' | 'PLAYING' | 'DYING' | 'GAME_OVER'>('IDLE');
   
@@ -118,10 +120,12 @@ const GameCanvas = forwardRef<GameCanvasHandle, GameCanvasProps>(({ onGameOver, 
     speedUpTextFlashRef.current = null;
     onScoreUpdate(0);
     setGameState('PLAYING');
-  }, [onScoreUpdate]);
+    onGameStarted();
+  }, [onScoreUpdate, onGameStarted]);
 
   useImperativeHandle(ref, () => ({
-    reset: resetGame
+    reset: resetGame,
+    start: resetGame
   }));
 
   const handleInputStart = (e: React.MouseEvent | React.TouchEvent) => {
@@ -201,7 +205,6 @@ const GameCanvas = forwardRef<GameCanvasHandle, GameCanvasProps>(({ onGameOver, 
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    // Background still updates in Dying but freezes in Game Over
     if (gameState !== 'GAME_OVER') {
         bgTimeRef.current = time;
         streaksRef.current.forEach(streak => {
@@ -215,7 +218,6 @@ const GameCanvas = forwardRef<GameCanvasHandle, GameCanvasProps>(({ onGameOver, 
     }
 
     if (gameState !== 'PLAYING') {
-        // Just update particles even when dead
         particlesRef.current.forEach(p => {
           p.x += p.vx;
           p.y += p.vy;
@@ -277,7 +279,6 @@ const GameCanvas = forwardRef<GameCanvasHandle, GameCanvasProps>(({ onGameOver, 
       lastSpawnRef.current = time;
     }
 
-    // Collision
     obstaclesRef.current.forEach(obs => {
       if (obs.type === 'sawblade') {
         const dist = Math.sqrt((obs.x + obs.width/2 - (player.x + player.width/2))**2 + (obs.y + obs.height/2 - (player.y + player.height/2))**2);
@@ -299,7 +300,7 @@ const GameCanvas = forwardRef<GameCanvasHandle, GameCanvasProps>(({ onGameOver, 
       screenShakeRef.current = 15; 
       setTimeout(() => {
         onGameOver(Math.floor(scoreRef.current));
-        setGameState('GAME_OVER'); // Transitions to frozen state, NO auto-restart
+        setGameState('GAME_OVER');
       }, 500); 
     }
   };
@@ -408,12 +409,6 @@ const GameCanvas = forwardRef<GameCanvasHandle, GameCanvasProps>(({ onGameOver, 
     if (perfectTextFlashRef.current) { ctx.save(); ctx.globalAlpha = perfectTextFlashRef.current.life; ctx.fillStyle = '#fff'; ctx.font = 'bold 24px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('PERFECT!', perfectTextFlashRef.current.x, perfectTextFlashRef.current.y); ctx.restore(); }
     if (speedUpTextFlashRef.current) { ctx.save(); ctx.globalAlpha = speedUpTextFlashRef.current.life; ctx.fillStyle = GAME_CONSTANTS.COLORS.STREAK_PINK; ctx.font = 'bold 28px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('SPEED UP! >>', speedUpTextFlashRef.current.x, speedUpTextFlashRef.current.y); ctx.restore(); }
     ctx.restore();
-
-    if (gameState === 'IDLE') {
-      ctx.fillStyle = GAME_CONSTANTS.COLORS.TEXT; ctx.font = 'bold 28px sans-serif'; ctx.textAlign = 'center'; ctx.shadowBlur = 15; ctx.shadowColor = '#0ff';
-      ctx.fillText('READY TO RUN?', canvas.width/2, canvas.height/2-20);
-      ctx.font = 'bold 36px sans-serif'; ctx.fillText('TAP TO START', canvas.width/2, canvas.height/2+30);
-    }
   };
 
   const gameLoop = (time: number) => {

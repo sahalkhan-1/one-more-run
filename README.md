@@ -1,20 +1,40 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
 
-# Run and deploy your AI Studio app
+# One More Run: Neon Edition
 
-This contains everything you need to run your app locally.
+A professional-grade hyper-casual runner built with React and HTML5 Canvas.
 
-View your app in AI Studio: https://ai.studio/apps/drive/1T7hXkCbeKn4nSmoZEocGZr4WLItVv5BA
+## 🚀 How to Run Locally
 
-## Run Locally
+Since this project uses modern ES Modules and Import Maps, it must be served via a web server (it cannot be run by double-clicking the `index.html` file due to CORS restrictions on modules).
 
-**Prerequisites:**  Node.js
+1.  **Using VS Code:** Install the **Live Server** extension, right-click `index.html`, and select "Open with Live Server".
+2.  **Using Terminal:**
+    ```bash
+    # If you have Node.js installed
+    npx serve .
+    
+    # Or using Python
+    python -m http.server 8000
+    ```
+3.  Navigate to `http://localhost:3000` (or the port provided).
 
+## 🌍 How to Deploy
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+### GitHub Pages
+1.  Push this entire project to a new GitHub repository.
+2.  Go to **Settings > Pages**.
+3.  Under **Build and deployment**, set Source to **Deploy from a branch**.
+4.  Select the `main` branch and `/ (root)` folder.
+5.  Click **Save**. Your game will be live in minutes!
+
+### Netlify
+1.  Drag and drop this project folder onto the **Netlify Drop** zone.
+2.  *OR* Connect your GitHub repo.
+3.  Set the **Base Directory** to `/` and leave the **Build Command** empty.
+4.  Set the **Publish Directory** to `/`.
+
+## 🎮 Features
+- **Neon Horizon Parallax:** Multi-layer background system.
+- **Perfect Jump System:** Skill-based scoring rewards.
+- **Dynamic Difficulty:** Speed increases as you play.
+- **Save System:** Persists high scores via LocalStorage.
